@@ -8,7 +8,7 @@ A simple bash script that extracts information for /dev/ttyUSB devices,
 using "udevadm info". Uses the results to generate some comments and build
 udev rules entries, that create a symlink for each ttyUSB serial adapter. 
 All output is presented as lines of comments. Included in the comments
-is a starter line for a rules.d entry. Edit as needed.
+is a starter line for rules.d entry. Edit as needed.
 
 ```
 Usage:
