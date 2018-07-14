@@ -13,8 +13,8 @@ Usage:
 
     default
       Shows a list of USB Drives, some of which may be flash drives.
-      The /dev/sd... device name, size of the device (which might be 
-      a partition) and dev}}}ice name description are reported.
+      The /dev/sd... device name, size of the device (which might be
+      a partition), and device name description are reported.
 
     --help
       This usage message.
