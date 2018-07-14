@@ -12,7 +12,7 @@ Usage:
 
     default
       Shows a list of Drives. The /dev/sd... device name, size 
-      of the device (which might be a partition) and device name 
+      of the device (which might be a partition), and device name 
       description are reported.
 
     --help
