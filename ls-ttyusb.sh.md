@@ -13,7 +13,7 @@ is a starter line for rules.d entry. Edit as needed.
 ```
 Usage:
 
-  ls-ttyusb.sh [ --list | --rules [symlink name] | --enum [symlink name] | [--help] ]
+  ls-ttyusb.sh [ --list | --rules [symlink name] | --enum [symlink name] | --help ]
 
   Supported operations:
 
