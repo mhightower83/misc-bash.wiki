@@ -17,8 +17,33 @@ Uses `tvservice` and `fbset` to make the HDMI port ready for use. Relies on a US
 ```
 Usage for "/usr/home/bin/auto-on-hdmi-port":
 
+  sudo auto-on-hdmi-port --install
+    Installs systemd service to run the command "auto-on-hdmi-port
+    --update-cache" at boot time. Installs udev rules to run the command
+    "auto-on-hdmi-port --power-on" when a USB HID device is connected.
+    eg. Plugging in a USB keyboard or USB mouse.
+
+  sudo auto-on-hdmi-port --uninstall
+    Undo "auto-on-hdmi-port --install".
+
+  auto-on-hdmi-port --help
+    Prints this message.
 
 
+  Next two options are for reference.
+
+  auto-on-hdmi-port --power-on [how long to wait in seconds, optional]
+    This command is used to start the script, to monitor for a display
+    connected to the HDMI port. When the display is connected, it runs
+    the programs to set up the HDMI port. This is the command that is
+    launched via the udev rules RUN command. (must run from root)
+
+  auto-on-hdmi-port --update-cache
+    This command is issued at boot time by the systemd service
+    auto-on-hdmi-port.service.  This script option will capture and
+    record the geometry of a working display with its device_name value.
+    This information is stored in the file "/usr/local/etc/displayCache".
+    (must run from root)
 
 ... 
 
