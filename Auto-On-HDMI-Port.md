@@ -1,7 +1,7 @@
 # [Bash script to turn on the HDMI Port on a Raspberry Pi](https://github.com/mhightower83/misc-bash/raw/master/auto-on-hdmi-port) 
 
 ### Issues and Assumptions:
-* A display is not plugged into the HDMI port at boot time. Video defaults to the analog connector.
+* When a display is not plugged into the HDMI port at boot time, the video defaults to the analog connector.
 * While the HDMI Hot Plug option works, unless you set all the geometry values, you do not get a good match for physical screen size to virtual size as well as a good font size.
 * If you use the `hdmi_force_hotplug=1` option in the `/boot/config.txt` file and you setup good geometry values in the `/boot/config.txt` file. Then, when you use a different monitor, everything is broken again.
 * It is assumed, that the Monitor connected to the HDMI works well when it is already connected at the time your Raspberry Pi is powered up and boots. The port properties present at this time, are the ones that are captured for later use.
