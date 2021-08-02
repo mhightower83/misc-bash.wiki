@@ -22,7 +22,7 @@ Usage:
 
 
     flashimg.sh rasbian.img
-      Write file named rasbian.img to flash device /dev/mmcblk1
+      Write file named rasbian.img to flash device '/dev/mmcblk1'
 
 
     flashimg.sh [rasbian.img] [flash device name]
