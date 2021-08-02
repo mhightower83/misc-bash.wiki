@@ -32,3 +32,4 @@ Usage:
     flashimg.sh --help
       This usage message.
 ```
+To make customizing easier, the default flash device is defined at the top of the script. Look for `flash_dev="/dev/mmcblk1"`
