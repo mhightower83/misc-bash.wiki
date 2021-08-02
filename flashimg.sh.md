@@ -1,0 +1,32 @@
+# flashimg.sh
+```
+This bash script can be dangerous. It writes an image file to a block
+device. If you are not careful, you can destroy all your data. Exercise
+extreme caution!
+
+
+Usage:
+
+  flashimg.sh
+  flashimg.sh rasbian.img [flash device name]
+  flashimg.sh --help
+
+  Supported operations:
+
+    flashimg.sh
+      Shows a list of Drives. The /dev/sd... device name, size of the device
+      (which might be a partition) and the device name description is reported for each. 
+      The list is filtered to remove mounted and ATA devices.
+
+
+    flashimg.sh rasbian.img
+      Write file named rasbian.img to flash device /dev/mmcblk1
+
+
+    flashimg.sh [rasbian.img] [flash device name]
+      Write a file named 'rasbian.img' to the flash device name specified.
+
+
+    flashimg.sh --help
+      This usage message.
+```
