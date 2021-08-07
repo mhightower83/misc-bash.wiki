@@ -1,3 +1,8 @@
+If you are looking for a GUI approach, the Raspberry Pi imager app may be a better solution.
+```
+sudo apt install rpi-imager
+```
+
 # flashimg.sh
 This script is a wrapper around Linux `dd` in an effort to make it easier to use and maybe a little bit safer.
 It requires that the target drive not have any filesystems mounted and ignores ATA drives. At least it is supposed to.
