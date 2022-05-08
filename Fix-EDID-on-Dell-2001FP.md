@@ -1,3 +1,4 @@
+# WIP
 # Dell 2001FP
 My monitor has always been prone to EDID table corruption. 
 Notes for fixing EDID. 
