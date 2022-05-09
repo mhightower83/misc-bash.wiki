@@ -1,8 +1,9 @@
 # WIP
 # Dell 2001FP
-My monitor has always been prone to EDID table corruption. 
-Notes for restoring, reconstructing, and rewriting EDID table content.
-<br/><br/>**To anyone reading this, you really need to know and understand the dangers of using `i2cset` before you start!<br/>If used incorrectly you can break your computer!!**
+## Notes for restoring, reconstructing, and rewriting EDID table content.
+My monitor has always been prone to EDID table corruption. The monitor has no protection from random write commands (noise).
+
+**To anyone reading this, you really need to know and understand the dangers of using `i2cset` before you start!<br/>If used incorrectly you can break your computer!!**
 
 ## Monitor Details
 [Link](https://edid.tv/edid/44/) to an excellent site also has an `edid.bin` file.
