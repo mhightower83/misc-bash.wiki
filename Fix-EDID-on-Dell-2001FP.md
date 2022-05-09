@@ -1,13 +1,13 @@
 # WIP
 # Dell 2001FP
 My monitor has always been prone to EDID table corruption. 
-Notes for fixing EDID. 
-<br/>**To anyone reading this, you really need to know and understand the dangers of using `i2cset` before you start! If used incorrectly you can break your computer!!**
+Notes for restoring, reconstructing, and rewriting EDID table content.
+<br/><br/>**To anyone reading this, you really need to know and understand the dangers of using `i2cset` before you start!<br/>If used incorrectly you can break your computer!!**
 
 ## Monitor Details
 [Link](https://edid.tv/edid/44/) to an excellent site also has an `edid.bin` file.
 
-The EDID contains the serial number of the monitor. It is stored at offset `0x4D`. It contains 12 characters starting with `C`. The last 4 characters of the serial number are repeated at offset `0x0C` in reverse order. For example S/N: `C064649N2VJL`, the 2VJL is reversed and stored at offset `0x0C` as `LJV2`. This is useful to know when adapting the sample EDID to your monitor. You should find a label on your monitor with the correct serial number starting with `C`.
+The EDID contains the serial number of the monitor. It is stored at offset `0x4D`. It contains 12 printable characters starting with `C`. The last 4 characters of the serial number are repeated at offset `0x0C` in reverse order. For example S/N: `C064649N2VJL`, the 2VJL is reversed and stored at offset `0x0C` as `LJV2`. This is useful to know when adapting the sample EDID to your monitor. You should find a label on your monitor with the correct serial number starting with `C`.
 
 ```
 hexdump -C DELL-2001FP_844515916.edid 
@@ -20,11 +20,12 @@ hexdump -C DELL-2001FP_844515916.edid
 00000060  45 4c 4c 20 32 30 30 31  46 50 0a 20 00 00 00 fd  |ELL 2001FP. ....|
 00000070  00 38 4c 1f 50 10 00 0a  20 20 20 20 20 20 00 f8  |.8L.P...      ..|
 ``` 
-This is from the DVI port.
+The above hex dump is from the DVI port.
 
 
-EDID for DVI - byte offset `0x14` indicates Digital<br/>
-Byte offset `0x75` is 0x10 it should be `0x11`. `0x10` implies the maximum pixel clock rate was 160 MHz instead of 162. It should have been: "Maximum pixel clock rate, rounded up to 10 MHz multiple"<br/>
+EDID for DVI
+* byte offset `0x14` is `0x80` this indicates digital interface<br/>
+* byte offset `0x75` is 0x10 it should be `0x11`. `0x10` implies the maximum pixel clock rate was 160 MHz instead of 162. It should have been: "Maximum pixel clock rate, rounded up to 10 MHz multiple"
 
 DELA008
 ```
@@ -40,7 +41,7 @@ DELA008
 ```
 
 Reconstructed EDID for VGA from DVI
-* byte offset `0x14` indicates Analog
+* byte offset `0x14` is `0x0e` this indicates an analog interface
 * byte offset `0x0A` is `0x07` instead of `0x08`. I think this was to match up with the Plug-n-Play ID
 * calculate and store checksum at `0x7F`
 
