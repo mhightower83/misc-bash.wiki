@@ -21,8 +21,42 @@ hexdump -C DELL-2001FP_844515916.edid
 00000070  00 38 4c 1f 50 10 00 0a  20 20 20 20 20 20 00 f8  |.8L.P...      ..|
 ``` 
 This is from the DVI port.
-The VGA port will be similar with a difference at byte offset `0x0A` being `0x07` instead of `0x08`.
-Also, the checksum at `0x7F` will change.
+
+
+EDID for DVI - byte offset `0x14` indicates Digital<br/>
+Byte offset `0x75` is 0x10 it should be `0x11`. `0x10` implies the maximum pixel clock rate was 160 MHz instead of 162. It should have been: "Maximum pixel clock rate, rounded up to 10 MHz multiple"<br/>
+
+DELA008
+```
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f    0123456789abcdef
+00: 00 ff ff ff ff ff ff 00 10 ac 08 a0 4c 4a 56 32    ............LJV2
+10: 27 0e 01 03 80 29 1f 78 ee 63 90 a3 57 4b 9b 25    '....).x.c..WK.%
+20: 11 50 54 a5 4b 00 81 80 a9 40 71 4f 01 01 01 01    .PT.K....@qO....
+30: 01 01 01 01 01 01 48 3f 40 30 62 b0 32 40 40 c0    ......H?@0b.2@@.
+40: 13 00 6f 13 11 00 00 1e 00 00 00 ff 00 43 30 36    ..o..........C06
+50: 34 36 34 39 4e 32 56 4a 4c 20 00 00 00 fc 00 44    4649N2VJL .....D
+60: 45 4c 4c 20 32 30 30 31 46 50 0a 20 00 00 00 fd    ELL 2001FP. ....
+70: 00 38 4c 1f 50 10 00 0a 20 20 20 20 20 20 00 f8    .8L.P...      ..
+```
+
+Reconstructed EDID for VGA from DVI
+* byte offset `0x14` indicates Analog
+* byte offset `0x0A` is `0x07` instead of `0x08`. I think this was to match up with the Plug-n-Play ID
+* calculate and store checksum at `0x7F`
+
+DELA007
+```
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f    0123456789abcdef
+00: 00 ff ff ff ff ff ff 00 10 ac 07 a0 4c 4a 56 32    ............LJV2
+10: 27 0e 01 03 0e 29 1f 78 ee 63 90 a3 57 4b 9b 25    '....).x.c..WK.%
+20: 11 50 54 a5 4b 00 81 80 a9 40 71 4f 01 01 01 01    .PT.K....@qO....
+30: 01 01 01 01 01 01 48 3f 40 30 62 b0 32 40 40 c0    ......H?@0b.2@@.
+40: 13 00 6f 13 11 00 00 1e 00 00 00 ff 00 43 30 36    ..o..........C06
+50: 34 36 34 39 4e 32 56 4a 4c 20 00 00 00 fc 00 44    4649N2VJL .....D
+60: 45 4c 4c 20 32 30 30 31 46 50 0a 20 00 00 00 fd    ELL 2001FP. ....
+70: 00 38 4c 1f 50 10 00 0a 20 20 20 20 20 20 00       .8L.P...      ..
+```
+
 
 ## Get current EDID and patch CS
 Fix Checksum:
