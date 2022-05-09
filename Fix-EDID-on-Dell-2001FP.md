@@ -99,3 +99,5 @@ http://hubpages.com/technology/how-to-reflash-a-monitors-corrupted-edid
 * [LG L246WP monitor HDMI fix - writing EDID via I2C under Ubuntu LiveUSB](https://www.youtube.com/watch?v=8IMkGdeXcS4)
 * http://entechtaiwan.com/util/ps.shtm
 * http://entechtaiwan.com/util/moninfo.shtm
+
+* [Connector - DVI](http://www.alciro.org/alciro/conectores_26/conector-DVI-interfaz-visual-digital_269_en.htm)
