@@ -24,7 +24,7 @@ The above hex dump is from the DVI port.
 
 
 EDID for DVI
-* byte offset `0x14` is `0x80` this indicates digital interface<br/>
+* byte offset `0x14` is `0x80` this indicates a digital interface<br/>
 * byte offset `0x75` is 0x10 it should be `0x11`. `0x10` implies the maximum pixel clock rate was 160 MHz instead of 162. It should have been: "Maximum pixel clock rate, rounded up to 10 MHz multiple"
 
 DELA008
