@@ -4,6 +4,26 @@ My monitor has always been prone to EDID table corruption.
 Notes for fixing EDID. 
 <br/>**To anyone reading this, you really need to know and understand the dangers of using `i2cset` before you start! If used incorrectly you can break your computer!!**
 
+## Monitor Details
+[Link](https://edid.tv/edid/44/) to an excellent site also has an `edid.bin` file.
+
+The EDID contains the serial number of the monitor. It is stored at offset `0x4D`. It contains 12 characters starting with `C`. The last 4 characters of the serial number are repeated at offset `0x0C` in reverse order. For example S/N: `C064649N2VJL`, the 2VJL is reversed and stored at offset `0x0C` as `LJV2`. This is useful to know when adapting the sample EDID to your monitor. You should find a label on your monitor with the correct serial number starting with `C`.
+
+```
+hexdump -C DELL-2001FP_844515916.edid 
+00000000  00 ff ff ff ff ff ff 00  10 ac 08 a0 4c 4a 56 32  |............LJV2|
+00000010  27 0e 01 03 80 29 1f 78  ee 63 90 a3 57 4b 9b 25  |'....).x.c..WK.%|
+00000020  11 50 54 a5 4b 00 81 80  a9 40 71 4f 01 01 01 01  |.PT.K....@qO....|
+00000030  01 01 01 01 01 01 48 3f  40 30 62 b0 32 40 40 c0  |......H?@0b.2@@.|
+00000040  13 00 6f 13 11 00 00 1e  00 00 00 ff 00 43 30 36  |..o..........C06|
+00000050  34 36 34 39 4e 32 56 4a  4c 20 00 00 00 fc 00 44  |4649N2VJL .....D|
+00000060  45 4c 4c 20 32 30 30 31  46 50 0a 20 00 00 00 fd  |ELL 2001FP. ....|
+00000070  00 38 4c 1f 50 10 00 0a  20 20 20 20 20 20 00 f8  |.8L.P...      ..|
+``` 
+This is from the DVI port.
+The VGA port will be similar with a difference at byte offset `0x0A` being `0x07` instead of `0x08`.
+Also, the checksum at `0x7F` will change.
+
 ## Get current EDID and patch CS
 Fix Checksum:
 ```bash
