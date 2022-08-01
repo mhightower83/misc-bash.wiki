@@ -1,5 +1,5 @@
 # [m]grep-less.sh
-String in a file search tool starts at the current working directory.
+String in a file search tool starts at the current working directory. The key difference between `mgrep-less.sh` and `grep-less.sh` is in the top menu presentation. `mgrep-less.sh` reveals the content of the lines that match. `grep-less.sh` focuses on file details like SHA1, date, time, etc.
 * `-i` ignore case
 * `-v` find files not containing
 
