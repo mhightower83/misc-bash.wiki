@@ -1,0 +1,24 @@
+# grep-less.sh
+String in a file search tool starts at the current working directory.
+* `-i` ignore case
+* `-v` find files not containing
+
+## `grep-less.sh`
+```
+Recursive search for files with matching patterns. Use "dialog" to present each
+file with sha1 hash and other details. Contents of the file are not shown on
+the top menu. From the top menu, you can select view/diff/edit. grep-less.sh and
+mgrep-less.sh are very similar.
+
+grep-less.sh [-iv] pattern [ [-iv] pattern2 ] [ [-iv] pattern3 ]
+```
+
+## mgrep-less.sh
+```
+Recursive search for files with matching patterns. Uses "dialog" to present
+resulting lines containing matches. Multiple lines for a file will appear when
+multiple matches in a file are found. From the top menu, you can select
+view/diff/edit. mgrep-less.sh and grep-less.sh are very similar.
+
+mgrep-less.sh [-iv] pattern [ [-iv] pattern2 ] [ [-iv] pattern3 ]
+```
