@@ -1,4 +1,4 @@
-# grep-less.sh
+# [m]grep-less.sh
 String in a file search tool starts at the current working directory.
 * `-i` ignore case
 * `-v` find files not containing
