@@ -1,5 +1,5 @@
 # [m]grep-less.sh
-Directory recursive search starts at the current directory searching for files containing a pattern or a set of patterns. The key difference between `mgrep-less.sh` and `grep-less.sh` is in the top menu presentation. `mgrep-less.sh` reveals the content of the lines that match. `grep-less.sh` focuses on file details like SHA1, date, time, etc.
+Directory recursive search starts at the current directory. Searching for files containing a pattern or a set of patterns. The key difference between `mgrep-less.sh` and `grep-less.sh` is in the top menu presentation. `mgrep-less.sh` reveals the content of the lines that match. `grep-less.sh` focuses on file details like SHA1, date, time, etc.
 * `-i` ignore case
 * `-v` find files not containing the pattern
 
