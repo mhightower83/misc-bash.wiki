@@ -28,7 +28,6 @@ view/diff/edit. mgrep-less.sh and grep-less.sh are very similar.
 
 mgrep-less.sh [-iv] pattern [ [-iv] pattern2 ] [ [-iv] pattern3 ]
 
-
 -i    ignore case
 -v    find files not containing the pattern
 
