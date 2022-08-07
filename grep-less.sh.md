@@ -11,6 +11,12 @@ the top menu. From the top menu, you can select view/diff/edit. grep-less.sh and
 mgrep-less.sh are very similar.
 
 grep-less.sh [-iv] pattern [ [-iv] pattern2 ] [ [-iv] pattern3 ]
+
+-i    ignore case
+-v    find files not containing the pattern
+
+Additional options after -i or -iv will pass through to grep.
+Unknown which additional options would be helpful.
 ```
 
 ## mgrep-less.sh
@@ -21,4 +27,11 @@ multiple matches in a file are found. From the top menu, you can select
 view/diff/edit. mgrep-less.sh and grep-less.sh are very similar.
 
 mgrep-less.sh [-iv] pattern [ [-iv] pattern2 ] [ [-iv] pattern3 ]
+
+
+-i    ignore case
+-v    find files not containing the pattern
+
+Additional options after -i or -iv will pass through to grep.
+Unknown which additional options would be helpful.
 ```
