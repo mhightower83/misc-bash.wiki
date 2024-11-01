@@ -6,9 +6,9 @@ My monitor has always been prone to EDID table corruption. The monitor has no pr
 **To anyone reading this, you really need to know and understand the dangers of using `i2cset` before you start!<br/>If used incorrectly you can break your computer!!**
 
 ## Monitor Details
-[Link](https://edid.tv/edid/44/) to an excellent site also has an `edid.bin` file.
+[Link](https://edid.tv/edid/44/) to an excellent site that also has an `edid.bin` file.
 
-The EDID contains the serial number of the monitor. It is stored at offset `0x4D`. It contains 12 printable characters starting with `C`. The last 4 characters of the serial number are repeated at offset `0x0C` in reverse order. For example S/N: `C064649N2VJL`, the 2VJL is reversed and stored at offset `0x0C` as `LJV2`. This is useful to know when adapting the sample EDID to your monitor. You should find a label on your monitor with the correct serial number starting with `C`.
+The EDID contains the serial number of the monitor. It is stored at offset `0x4D`. It contains 12 printable characters starting with the letter `C`. The last 4 characters of the serial number are repeated at offset `0x0C` but are in reverse order. For example S/N: `C064649N2VJL`, the 2VJL is reversed and stored at offset `0x0C` as `LJV2`. This is useful to know when adapting the sample EDID to your monitor. You should find a label on your monitor with the correct serial number starting with `C`.
 
 ```
 hexdump -C DELL-2001FP_844515916.edid 
