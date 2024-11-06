@@ -6,7 +6,7 @@ My monitor has always been prone to EDID table corruption. The monitor has no pr
 **To anyone reading this, you really need to know and understand the dangers of using `i2cset` before you start!<br/>If used incorrectly you can break your computer!!**
 
 ## Monitor Details
-[Link](https://edid.tv/edid/44/) to an excellent site that also has an `edid.bin` file.
+[Link](https://edid.tv/edid/44/) to an excellent site with an `edid.bin` file.
 
 The EDID contains the serial number of the monitor. It is stored at offset `0x4D`. It contains 12 printable characters starting at offset `0x4D` with the letter `C`. The last 4 characters of the serial number are repeated at offset `0x0C` but are in reverse order. For example S/N: `C064649N2VJL`, the 2VJL is reversed and stored at offset `0x0C` as `LJV2`. This is useful to know when adapting the sample EDID to your monitor. You should find a label on your monitor with the correct serial number starting with `C`.
 
@@ -78,12 +78,12 @@ hexdump -C edid_new.bin
 
 ## Sample command and output to fix 1st paragraph of EDID table
 Read the first 16 bytes of `edid.bin`. Write bash commands for setting one byte at a time of the monitor's EDID table.
-Run command leave the echo command as is. Verify the output looks good. Then, copy/paste back into the shell for execution.
+Run the command and leave the echo command as is. Verify the output looks good. Then, copy/paste back into the shell for execution.
 
 ```bash
 -> hexdump -v -n 16 -e '/1 "0x%02_ax 0x%02x\n"' edid.bin | { while read i; do echo "sudo i2cset 1 0x50 $i b; sleep 0.5;"; done }
 ```
-This is the output of above command. If it looks good do a copy paste into a terminal window.
+This is the output of the above command. If it looks good, copy and paste into a terminal window.
 ```bash
 sudo i2cset 1 0x50 0x00 0x00 b; sleep 0.5;
 sudo i2cset 1 0x50 0x01 0xff b; sleep 0.5;
@@ -93,14 +93,14 @@ sudo i2cset 1 0x50 0x04 0xff b; sleep 0.5;
 sudo i2cset 1 0x50 0x05 0xff b; sleep 0.5;
 sudo i2cset 1 0x50 0x06 0xff b; sleep 0.5;
 sudo i2cset 1 0x50 0x07 0x00 b; sleep 0.5;
-sudo i2cset 1 0x50 0x08 0x1e b; sleep 0.5;
-sudo i2cset 1 0x50 0x09 0x6d b; sleep 0.5;
-sudo i2cset 1 0x50 0x0a 0x8e b; sleep 0.5;
-sudo i2cset 1 0x50 0x0b 0x57 b; sleep 0.5;
-sudo i2cset 1 0x50 0x0c 0x01 b; sleep 0.5;
-sudo i2cset 1 0x50 0x0d 0x01 b; sleep 0.5;
-sudo i2cset 1 0x50 0x0e 0x01 b; sleep 0.5;
-sudo i2cset 1 0x50 0x0f 0x01 b; sleep 0.5;
+sudo i2cset 1 0x50 0x08 0x10 b; sleep 0.5;
+sudo i2cset 1 0x50 0x09 0xac b; sleep 0.5;
+sudo i2cset 1 0x50 0x0a 0x08 b; sleep 0.5;
+sudo i2cset 1 0x50 0x0b 0xa0 b; sleep 0.5;
+sudo i2cset 1 0x50 0x0c 0x4c b; sleep 0.5;  # use value from offset 0x58
+sudo i2cset 1 0x50 0x0d 0x4a b; sleep 0.5;  # use value from offset 0x57
+sudo i2cset 1 0x50 0x0e 0x56 b; sleep 0.5;  # use value from offset 0x56
+sudo i2cset 1 0x50 0x0f 0x32 b; sleep 0.5;  # use value from offset 0x55
 ```
 # Repairing EDID of Dell 2001FP
 Tools needed.
